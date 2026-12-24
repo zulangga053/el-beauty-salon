@@ -1,12 +1,10 @@
 import { business } from "../data/business";
 
 const items = [
-  { src: "/images/service-makeup.jpg", title: "Bridal Makeup", cat: "Makeup" },
-  { src: "/images/service-hair.jpg", title: "Hair Styling", cat: "Hair" },
-  { src: "/images/service-spa.jpg", title: "Facial Treatment", cat: "Spa" },
-  { src: "/images/hero-salon.jpg", title: "Salon Interior", cat: "Tempat" },
-  { src: "/images/service-makeup.jpg", title: "Party Makeup", cat: "Makeup" },
-  { src: "/images/service-hair.jpg", title: "Hair Coloring", cat: "Hair" },
+  { src: "/images/service-makeup-400.webp", srcSet: "/images/service-makeup-400.webp 400w, /images/service-makeup.webp 800w", title: "Bridal Makeup", cat: "Makeup", width: 800, height: 436 },
+  { src: "/images/service-hair-400.webp", srcSet: "/images/service-hair-400.webp 400w, /images/service-hair.webp 800w", title: "Hair Styling", cat: "Hair", width: 800, height: 533 },
+  { src: "/images/service-spa-400.webp", srcSet: "/images/service-spa-400.webp 400w, /images/service-spa.webp 800w", title: "Facial Treatment", cat: "Spa", width: 800, height: 436 },
+  { src: "/images/hero-salon-480.webp", srcSet: "/images/hero-salon-480.webp 480w, /images/hero-salon-800.webp 800w", title: "Salon Interior", cat: "Tempat", width: 800, height: 436 },
 ];
 
 export default function Gallery() {
@@ -26,22 +24,22 @@ export default function Gallery() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-6">
-          {items.map((it, i) => (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+          {items.map((it) => (
             <div
               key={it.title}
-              className={`group relative overflow-hidden rounded-2xl ${
-                i === 0 ? "md:row-span-2 md:col-span-1" : ""
-              }`}
+              className="group relative overflow-hidden rounded-2xl"
             >
               <img
                 src={it.src}
+                srcSet={it.srcSet}
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                width={it.width}
+                height={it.height}
                 alt={it.title}
                 loading="lazy"
                 decoding="async"
-                className={`w-full object-cover transition-transform duration-700 group-hover:scale-110 ${
-                  i === 0 ? "h-full min-h-[400px]" : "h-56 lg:h-64"
-                }`}
+                className="w-full h-56 lg:h-64 object-cover transition-transform duration-700 group-hover:scale-110"
               />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-rose-900/80 via-rose-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
                 <div className="text-white transform translate-y-4 group-hover:translate-y-0 transition-transform">

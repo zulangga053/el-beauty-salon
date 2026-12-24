@@ -34,28 +34,31 @@ export default function Booking() {
   const [errorField, setErrorField] = useState("");
   const [blockedUrl, setBlockedUrl] = useState("");
   const statusRef = useRef<HTMLDivElement>(null);
-  const [hash, setHash] = useState(window.location.hash);
 
   useEffect(() => {
     if (status !== "idle") statusRef.current?.focus();
   }, [status]);
 
-  // Listen to hashchange and sync to state
+  // Initial deep-link: scroll to booking (service already set in state initializer).
   useEffect(() => {
-    const onHashChange = () => setHash(window.location.hash);
+    if (window.location.hash.includes("booking")) {
+      document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, []);
+
+  // Later CTA clicks while on page: scroll + apply the requested service.
+  useEffect(() => {
+    const onHashChange = () => {
+      if (!window.location.hash.includes("booking")) return;
+      document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+      const requestedService = getRequestedService();
+      if (requestedService) {
+        setForm((current) => ({ ...current, service: requestedService }));
+      }
+    };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
-
-  // Apply deep-link service + scroll only on actual navigation (CTA clicks).
-  useEffect(() => {
-    if (!hash.includes("booking")) return;
-    document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
-    const requestedService = getRequestedService();
-    if (requestedService) {
-      setForm((current) => ({ ...current, service: requestedService }));
-    }
-  }, [hash]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>

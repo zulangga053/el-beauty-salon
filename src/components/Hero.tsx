@@ -9,7 +9,11 @@ export default function Hero() {
     >
       {/* Background image */}
       <img
-        src="/images/hero-salon.jpg"
+        src="/images/hero-salon-800.webp"
+        srcSet="/images/hero-salon-480.webp 480w, /images/hero-salon-800.webp 800w, /images/hero-salon.webp 1408w"
+        sizes="100vw"
+        width={1408}
+        height={768}
         alt=""
         fetchPriority="high"
         decoding="async"

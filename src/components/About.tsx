@@ -10,11 +10,13 @@ export default function About() {
         <div className="relative">
           <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-rose-200/60">
             <img
-              src="/images/owner.jpg"
-              alt="Owner El Beauty Salon"
+              src="/images/owner.webp"
+              width={800}
+              height={1000}
+              alt={`${business.owner}, owner ${business.name}`}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-contain"
+              className="w-full h-auto object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-rose-900/60 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 text-white">

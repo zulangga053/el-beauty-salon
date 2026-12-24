@@ -6,7 +6,10 @@ const services = [
     title: "Hair Treatment",
     desc: "Cuci, potong, creambath, smoothing, coloring & styling rambut profesional.",
     price: "Mulai Rp 25.000",
-    image: "/images/service-hair.jpg",
+    image: "/images/service-hair.webp",
+    imageSmall: "/images/service-hair-400.webp",
+    imageWidth: 800,
+    imageHeight: 533,
     items: ["Hair Cut & Styling", "Hair Coloring", "Smoothing", "Creambath"],
   },
   {
@@ -14,7 +17,10 @@ const services = [
     title: "Makeup Artist",
     desc: "Makeup wisuda, party, pre-wedding, dan bridal dengan hasil flawless tahan lama.",
     price: "Mulai Rp 150.000",
-    image: "/images/service-makeup.jpg",
+    image: "/images/service-makeup.webp",
+    imageSmall: "/images/service-makeup-400.webp",
+    imageWidth: 800,
+    imageHeight: 436,
     items: ["Makeup Daily", "Makeup Wisuda", "Makeup Party", "Makeup Wedding"],
   },
   {
@@ -22,7 +28,10 @@ const services = [
     title: "Facial & Spa",
     desc: "Perawatan wajah & relaksasi tubuh untuk kulit sehat dan bercahaya.",
     price: "Mulai Rp 75.000",
-    image: "/images/service-spa.jpg",
+    image: "/images/service-spa.webp",
+    imageSmall: "/images/service-spa-400.webp",
+    imageWidth: 800,
+    imageHeight: 436,
     items: ["Facial", "Massage", "Body Scrub", "Lulur"],
   },
 ];
@@ -67,7 +76,11 @@ export default function Services() {
             >
               <div className="relative h-56 overflow-hidden">
                 <img
-                  src={s.image}
+                  src={s.imageSmall}
+                  srcSet={`${s.imageSmall} 400w, ${s.image} 800w`}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                  width={s.imageWidth}
+                  height={s.imageHeight}
                   alt={s.title}
                   loading="lazy"
                   decoding="async"
