@@ -6,7 +6,7 @@ export const business = {
   instagramHandle: "@salonbeautyvibes__",
   ownerInstagram: "@ely_2003p",
   mapsUrl: "https://maps.app.goo.gl/LGhJopYvY8Wznhe87",
-  websiteUrl: "https://elbeautyvibes.vercel.app/",
+  websiteUrl: "https://elbeautysalon.vercel.app/",
   email: "salonbeautyvibes@gmail.com",
   address: "Jl. Mande 2, Kec. Mpunda, Kota Bima, NTB",
   shortAddress: "Jl. Mande 2, Kec. Mpunda, Kota Bima",

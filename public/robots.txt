@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://elbeautyvibes.vercel.app/sitemap.xml
+Sitemap: https://elbeautysalon.vercel.app/sitemap.xml
