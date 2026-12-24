@@ -104,7 +104,7 @@ export const priceCategories: PriceCategory[] = [
     icon: "🌸",
     color: "from-rose-400 to-fuchsia-500",
     items: [
-      { name: "Eyelash Extension", price: "70.000 - 100.000" },
+      { name: "Eyelash Extension", price: "Rp 70.000 - 100.000" },
       { name: "Henna Alis", price: "50.000" },
       { name: "Rapiin Alis", price: "10.000" },
       { name: "Tindik Hidung", price: "25.000" },
@@ -112,8 +112,8 @@ export const priceCategories: PriceCategory[] = [
       { name: "Tindik Pusar", price: "50.000" },
       { name: "Sulam Tahi Lalat / Titik", price: "50.000" },
       { name: "Make Up Kondangan", price: "50.000" },
-      { name: "Make Up Wisuda", price: "100.000 - 150.000" },
-      { name: "Rias Pengantin & Pelaminan Paketan", price: "Mulai 12 Juta" },
+      { name: "Make Up Wisuda", price: "Rp 100.000 - 150.000" },
+      { name: "Rias Pengantin & Pelaminan Paketan", price: "Mulai Rp 12 Juta" },
     ],
   },
 ];

@@ -113,9 +113,7 @@ export default function PriceList() {
                     </div>
                     <div className="flex-shrink-0 text-right">
                       <span className="font-bold text-rose-600 text-sm sm:text-base whitespace-nowrap">
-                        {item.price.includes("Juta") || item.price.includes("-")
-                          ? item.price
-                          : `Rp ${item.price}`}
+                        {item.price.startsWith("Rp") ? item.price : `Rp ${item.price}`}
                       </span>
                     </div>
                   </li>
