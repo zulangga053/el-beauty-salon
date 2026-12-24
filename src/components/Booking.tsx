@@ -9,7 +9,7 @@ const getLocalDate = () => {
   return new Date(now.getTime() - offset).toISOString().split("T")[0];
 };
 
-function getRequestedService(): BookingOption {
+function getRequestedService(): BookingOption | "" {
   // hash: "#/booking?service=Hair+Cut+&+Styling"
   // strip leading "#", parse search params
   const hash = window.location.hash.replace("#", "") || "/";
@@ -29,9 +29,11 @@ export default function Booking() {
     time: "",
     notes: "",
   });
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success" | "error" | "blocked">("idle");
   const [error, setError] = useState("");
-  const statusRef = useRef<HTMLParagraphElement>(null);
+  const [errorField, setErrorField] = useState("");
+  const [blockedUrl, setBlockedUrl] = useState("");
+  const statusRef = useRef<HTMLDivElement>(null);
   const [hash, setHash] = useState(window.location.hash);
 
   useEffect(() => {
@@ -45,13 +47,12 @@ export default function Booking() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
-  // Sync form when hash changes
+  // Apply deep-link service + scroll only on actual navigation (CTA clicks).
   useEffect(() => {
-    if (hash.includes("booking")) {
-      document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
-    }
+    if (!hash.includes("booking")) return;
+    document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
     const requestedService = getRequestedService();
-    if (requestedService && !form.service) {
+    if (requestedService) {
       setForm((current) => ({ ...current, service: requestedService }));
     }
   }, [hash]);
@@ -60,48 +61,71 @@ export default function Booking() {
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-    setForm({ ...form, [name]: value });
-    
-    // Sync service selection to URL hash
-    if (name === "service") {
-      const newHash = value 
-        ? `/booking?service=${encodeURIComponent(value)}`
-        : "/booking";
-      window.location.hash = newHash;
-      setHash("#" + newHash); // Force React sync
+    setForm((current) => ({ ...current, [name]: value }));
+    if (status === "error" || status === "blocked") {
+      setStatus("idle");
+      setError("");
+      setErrorField("");
+      setBlockedUrl("");
     }
+  };
+
+  const fail = (field: string, message: string) => {
+    setError(message);
+    setErrorField(field);
+    setBlockedUrl("");
+    setStatus("error");
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
-    if (!isValidPhone(form.phone)) {
-      setError("Masukkan nomor WhatsApp Indonesia yang valid, contoh 081234567890.");
-      setStatus("error");
+    const name = form.name.trim();
+    const notes = form.notes.trim();
+
+    if (!name) {
+      fail("name", "Masukkan nama lengkap Anda.");
       return;
     }
-
+    if (!isValidPhone(form.phone)) {
+      fail("phone", "Masukkan nomor WhatsApp Indonesia yang valid, contoh 081234567890.");
+      return;
+    }
+    if (!form.date || form.date < getLocalDate()) {
+      fail("date", "Pilih tanggal booking hari ini atau setelahnya.");
+      return;
+    }
     if (!isValidBookingTime(form.time)) {
-      setError(`Pilih jam booking antara ${business.openingTime} dan ${business.closingTime} WITA.`);
-      setStatus("error");
+      fail("time", `Pilih jam booking antara ${business.openingTime} dan ${business.closingTime} WITA.`);
       return;
     }
 
     const message =
 `🌸 BOOKING EL BEAUTY SALON 🌸
 
-👤 Nama: ${form.name}
+👤 Nama: ${name}
 📱 No. HP: ${form.phone}
 💄 Layanan: ${form.service}
 📅 Tanggal: ${form.date}
 ⏰ Jam: ${form.time}
-📝 Catatan: ${form.notes || "-"}
+📝 Catatan: ${notes || "-"}
 
 Terima kasih 🙏`;
 
-    window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
-    setStatus("success");
+    // Open without noopener so we get a handle; detach opener immediately.
+    const win = window.open(whatsappUrl(message), "_blank");
+    if (win) {
+      win.opener = null;
+      setBlockedUrl("");
+      setErrorField("");
+      setStatus("success");
+    } else {
+      setBlockedUrl(whatsappUrl(message));
+      setError("Popup diblokir browser. Buka WhatsApp melalui tautan berikut:");
+      setErrorField("");
+      setStatus("blocked");
+    }
   };
 
   return (
@@ -186,6 +210,9 @@ Terima kasih 🙏`;
                 type="text"
                 name="name"
                 required
+                autoComplete="name"
+                aria-invalid={errorField === "name"}
+                aria-describedby="booking-status"
                 value={form.name}
                 onChange={handleChange}
                 placeholder="Nama Anda"
@@ -203,8 +230,9 @@ Terima kasih 🙏`;
                 name="phone"
                 inputMode="tel"
                 autoComplete="tel"
-                pattern="(?:\+62|62|0)8[0-9]{8,11}"
                 required
+                aria-invalid={errorField === "phone"}
+                aria-describedby="booking-status"
                 value={form.phone}
                 onChange={handleChange}
                 placeholder="08xxxxxxxxxx"
@@ -249,6 +277,8 @@ Terima kasih 🙏`;
                   name="date"
                   required
                   min={getLocalDate()}
+                  aria-invalid={errorField === "date"}
+                  aria-describedby="booking-status"
                   value={form.date}
                   onChange={handleChange}
                   className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-100 transition"
@@ -265,6 +295,8 @@ Terima kasih 🙏`;
                   min={business.openingTime}
                   max={business.closingTime}
                   required
+                  aria-invalid={errorField === "time"}
+                  aria-describedby="booking-status"
                   value={form.time}
                   onChange={handleChange}
                   className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-100 transition"
@@ -287,15 +319,29 @@ Terima kasih 🙏`;
               />
             </div>
 
-            <p
+            <div
+              id="booking-status"
               ref={statusRef}
               tabIndex={-1}
-              role={status === "error" ? "alert" : "status"}
+              role={status === "error" || status === "blocked" ? "alert" : "status"}
               aria-live="polite"
-              className={`text-sm ${status === "error" ? "text-red-600" : "text-green-700"}`}
+              className={`text-sm ${status === "error" || status === "blocked" ? "text-red-600" : "text-green-700"}`}
             >
-              {status === "error" ? error : status === "success" ? "Booking siap dikirim via WhatsApp." : ""}
-            </p>
+              {status === "blocked" ? (
+                <>
+                  {error}{" "}
+                  <a href={blockedUrl} target="_blank" rel="noopener noreferrer" className="underline font-semibold">
+                    Buka WhatsApp
+                  </a>
+                </>
+              ) : status === "error" ? (
+                error
+              ) : status === "success" ? (
+                "Booking siap dikirim via WhatsApp."
+              ) : (
+                ""
+              )}
+            </div>
             <button
               type="submit"
               className="w-full btn-shine text-white font-semibold py-4 rounded-xl shadow-lg shadow-rose-500/30 flex items-center justify-center gap-2"

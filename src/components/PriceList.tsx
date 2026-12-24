@@ -139,16 +139,18 @@ export default function PriceList() {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {packages.map((pkg) => (
+            {packages.map((pkg) => {
+              const highlighted = "highlight" in pkg && pkg.highlight;
+              return (
               <div
                 key={pkg.name}
                 className={`relative rounded-3xl overflow-hidden border transition-all hover:-translate-y-2 ${
-                  pkg.highlight
+                  highlighted
                     ? "bg-gradient-to-br from-rose-600 to-rose-800 text-white border-rose-700 shadow-2xl shadow-rose-500/40"
                     : "bg-white border-rose-100 shadow-lg shadow-rose-100/50 hover:shadow-xl"
                 }`}
               >
-                {pkg.highlight && (
+                {highlighted && (
                   <div className="absolute top-4 right-4 bg-gold text-rose-900 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
                     Best Value
                   </div>
@@ -157,14 +159,14 @@ export default function PriceList() {
                 <div className="p-6">
                   <div
                     className={`text-xs uppercase tracking-wider font-semibold mb-1 ${
-                      pkg.highlight ? "text-rose-200" : "text-rose-500"
+                      highlighted ? "text-rose-200" : "text-rose-500"
                     }`}
                   >
                     {pkg.name}
                   </div>
                   <div
                     className={`font-display text-3xl font-bold mb-4 ${
-                      pkg.highlight ? "text-white" : "text-gray-900"
+                      highlighted ? "text-white" : "text-gray-900"
                     }`}
                   >
                     Rp {pkg.price}
@@ -175,12 +177,12 @@ export default function PriceList() {
                       <li
                         key={it}
                         className={`flex items-start gap-2 text-sm ${
-                          pkg.highlight ? "text-rose-100" : "text-gray-600"
+                          highlighted ? "text-rose-100" : "text-gray-600"
                         }`}
                       >
                         <svg
                           className={`w-4 h-4 mt-0.5 flex-shrink-0 ${
-                            pkg.highlight ? "text-gold-light" : "text-rose-500"
+                            highlighted ? "text-gold-light" : "text-rose-500"
                           }`}
                           fill="currentColor"
                           viewBox="0 0 20 20"
@@ -199,7 +201,7 @@ export default function PriceList() {
                   <a
                     href={bookingUrl(pkg.name)}
                     className={`block text-center text-sm font-semibold py-2.5 rounded-full transition-all ${
-                      pkg.highlight
+                      highlighted
                         ? "bg-white text-rose-700 hover:bg-rose-50"
                         : "bg-rose-50 text-rose-700 hover:bg-rose-100"
                     }`}
@@ -208,7 +210,8 @@ export default function PriceList() {
                   </a>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 

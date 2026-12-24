@@ -121,11 +121,11 @@ export const priceCategories: PriceCategory[] = [
 export interface PackageItem {
   name: string;
   price: string;
-  items: string[];
+  items: readonly string[];
   highlight?: boolean;
 }
 
-export const packages: PackageItem[] = [
+export const packages = [
   {
     name: "Paket 120K",
     price: "120.000",
@@ -168,7 +168,7 @@ export const packages: PackageItem[] = [
     items: ["Massage", "Body Scrub", "Body Mask", "Facial", "Masker Wajah", "Ratus", "Creambath", "Jamu Virgin"],
     highlight: true,
   },
-];
+] as const satisfies readonly PackageItem[];
 
 export const foodMenu = [
   { name: "Mie Goreng Telur", price: "10.000" },
