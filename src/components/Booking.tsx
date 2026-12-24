@@ -102,7 +102,7 @@ export default function Booking() {
     }
 
     const message =
-`🌸 BOOKING EL BEAUTY SALON 🌸
+`🌸 BOOKING ${business.name.toUpperCase()} 🌸
 
 👤 Nama: ${name}
 📱 No. HP: ${form.phone}
@@ -159,7 +159,7 @@ Terima kasih 🙏`;
                 icon: "📍",
                 title: "Lokasi",
                 desc: business.shortAddress,
-                sub: "(Depan Kampus UNSWA Kec, Punda)",
+                sub: `(${business.landmark})`,
               },
               {
                 icon: "🕐",
@@ -170,7 +170,7 @@ Terima kasih 🙏`;
               {
                 icon: "📱",
                 title: "Hubungi Kami",
-                desc: "DM Instagram @salonbeautyvibes__",
+                desc: `DM Instagram ${business.instagramHandle}`,
                 sub: `Owner: ${business.owner}`,
               },
             ].map((info) => (

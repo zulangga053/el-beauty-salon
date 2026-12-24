@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { business } from "../data/business";
 import Logo from "./Logo";
 
 const links = [
@@ -59,14 +60,14 @@ export default function Navbar() {
                 scrolled ? "text-gray-900" : "text-white"
               }`}
             >
-              EL BEAUTY SALON
+              {business.name.toUpperCase()}
             </span>
             <span
               className={`text-[9px] sm:text-[10px] tracking-[0.25em] uppercase italic ${
                 scrolled ? "text-rose-600" : "text-rose-200"
               }`}
             >
-              by Ely Sumpiyati
+              by {business.owner}
             </span>
           </div>
         </a>

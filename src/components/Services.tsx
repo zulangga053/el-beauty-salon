@@ -23,7 +23,7 @@ const services = [
     desc: "Perawatan wajah & relaksasi tubuh untuk kulit sehat dan bercahaya.",
     price: "Mulai Rp 75.000",
     image: "/images/service-spa.jpg",
-    items: ["Facial", "Spa & Massage"],
+    items: ["Facial", "Massage", "Body Scrub", "Lulur"],
   },
 ];
 

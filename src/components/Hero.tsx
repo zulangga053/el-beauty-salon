@@ -1,10 +1,6 @@
 import { business } from "../data/business";
 import Logo from "./Logo";
 
-function LogoIcon() {
-  return <Logo size={110} className="text-gray-900" />;
-}
-
 export default function Hero() {
   return (
     <section
@@ -30,7 +26,7 @@ export default function Hero() {
         {/* Logo above headline */}
         <div className="flex justify-center mb-6 animate-fade-up">
           <div className="w-24 h-24 sm:w-28 sm:h-28 bg-white rounded-full flex items-center justify-center shadow-2xl ring-4 ring-white/30">
-            <LogoIcon />
+            <Logo size={110} className="text-gray-900" />
           </div>
         </div>
 
@@ -54,7 +50,7 @@ export default function Hero() {
           className="text-base sm:text-lg lg:text-xl text-white/85 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-up"
           style={{ animationDelay: "0.2s" }}
         >
-          El Beauty Salon hadir di Kota Bima sebagai destinasi kecantikan
+          {business.name} hadir di Kota Bima sebagai destinasi kecantikan
           terbaik. Nikmati layanan profesional dari ahlinya — mulai dari hair,
           makeup, hingga perawatan wajah.
         </p>

@@ -16,10 +16,10 @@ export default function Footer() {
               </div>
               <div>
                 <div className="font-display font-bold text-lg text-white leading-tight">
-                  EL BEAUTY SALON
+                  {business.name.toUpperCase()}
                 </div>
                 <div className="text-[10px] tracking-[0.3em] uppercase text-rose-300 italic">
-                  by Ely Sumpiyati
+                  by {business.owner}
                 </div>
               </div>
             </div>
@@ -134,7 +134,7 @@ export default function Footer() {
                 <svg className="w-5 h-5 text-rose-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 01-1.38-.9 3.7 3.7 0 01-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16z" />
                 </svg>
-                <span>@salonbeautyvibes__<br /><span className="text-gray-500 text-xs">Owner: @ely_2003p</span></span>
+                <span>{business.instagramHandle}<br /><span className="text-gray-500 text-xs">Owner: {business.ownerInstagram}</span></span>
               </li>
             </ul>
           </div>
@@ -142,7 +142,7 @@ export default function Footer() {
 
         <div className="pt-6 border-t border-gray-800 flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-gray-500">
           <div>
-            © {new Date().getFullYear()} <span className="text-rose-400 font-semibold">El Beauty Salon</span>. All rights reserved.
+            © {new Date().getFullYear()} <span className="text-rose-400 font-semibold">{business.name}</span>. All rights reserved.
           </div>
           <div>
             Designed with <span className="text-rose-500">♥</span> for cantik setiap hari
