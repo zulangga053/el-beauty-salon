@@ -1,11 +1,11 @@
 {
     "schema_version": 2,
-    "commit": "bd4c0596bf1e721ec392e0c33bf5a3fb71e398bc",
-    "indexed_at": "2026-10-30T21:39:33Z",
+    "commit": "87cea188543b2c8e0b263b6d0b93dec27f2d1016",
+    "indexed_at": "2026-11-01T14:27:41Z",
     "project": "pada",
-    "nodes": 125,
-    "edges": 221,
-    "original_size": 2490368,
-    "compressed_size": 136232,
-    "compression_level": 9
+    "nodes": 130,
+    "edges": 231,
+    "original_size": 3080192,
+    "compressed_size": 185537,
+    "compression_level": 3
 }

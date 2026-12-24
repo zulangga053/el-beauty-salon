@@ -7,7 +7,7 @@ const services = [
     desc: "Cuci, potong, creambath, smoothing, coloring & styling rambut profesional.",
     price: "Mulai Rp 25.000",
     image: "/images/service-hair.jpg",
-    items: ["Hair Cut", "Hair Coloring", "Smoothing", "Creambath"],
+    items: ["Hair Cut & Styling", "Hair Coloring", "Smoothing", "Creambath"],
   },
   {
     icon: "💄",
@@ -15,7 +15,7 @@ const services = [
     desc: "Makeup wisuda, party, pre-wedding, dan bridal dengan hasil flawless tahan lama.",
     price: "Mulai Rp 150.000",
     image: "/images/service-makeup.jpg",
-    items: ["Daily Makeup", "Wisuda", "Party", "Wedding"],
+    items: ["Makeup Daily", "Makeup Wisuda", "Makeup Party", "Makeup Wedding"],
   },
   {
     icon: "🧖‍♀️",
@@ -23,7 +23,7 @@ const services = [
     desc: "Perawatan wajah & relaksasi tubuh untuk kulit sehat dan bercahaya.",
     price: "Mulai Rp 75.000",
     image: "/images/service-spa.jpg",
-    items: ["Facial", "Massage", "Body Scrub", "Lulur"],
+    items: ["Facial", "Spa & Massage"],
   },
 ];
 

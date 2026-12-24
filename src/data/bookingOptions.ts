@@ -23,5 +23,5 @@ export type BookingOption = (typeof bookingOptions)[number];
 
 export function bookingUrl(service: string) {
   const params = new URLSearchParams({ service });
-  return `/?${params.toString()}#booking`;
+  return `/#booking?${params.toString()}`;
 }

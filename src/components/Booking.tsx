@@ -9,9 +9,15 @@ const getLocalDate = () => {
   return new Date(now.getTime() - offset).toISOString().split("T")[0];
 };
 
-function getRequestedService() {
-  const value = new URLSearchParams(window.location.hash.split("?")[1] ?? "").get("service");
-  return bookingOptions.includes(value as BookingOption) ? value as BookingOption : "";
+function getRequestedService(): BookingOption {
+  // hash: "#/booking?service=Hair+Cut+&+Styling"
+  // strip leading "#", parse search params
+  const hash = window.location.hash.replace("#", "") || "/";
+  const [pathname, search] = hash.split("?");
+  if (!pathname.includes("booking")) return "";
+  const params = new URLSearchParams(search || "");
+  const value = params.get("service");
+  return bookingOptions.includes(value as BookingOption) ? (value as BookingOption) : "";
 }
 
 export default function Booking() {
@@ -26,26 +32,44 @@ export default function Booking() {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [error, setError] = useState("");
   const statusRef = useRef<HTMLParagraphElement>(null);
+  const [hash, setHash] = useState(window.location.hash);
 
   useEffect(() => {
     if (status !== "idle") statusRef.current?.focus();
   }, [status]);
 
+  // Listen to hashchange and sync to state
   useEffect(() => {
-    const syncRequestedService = () => {
-      const requestedService = getRequestedService();
-      if (!requestedService) return;
-      setForm((current) => current.service ? current : { ...current, service: requestedService });
-    };
-
-    window.addEventListener("hashchange", syncRequestedService);
-    return () => window.removeEventListener("hashchange", syncRequestedService);
+    const onHashChange = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
+
+  // Sync form when hash changes
+  useEffect(() => {
+    if (hash.includes("booking")) {
+      document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+    }
+    const requestedService = getRequestedService();
+    if (requestedService && !form.service) {
+      setForm((current) => ({ ...current, service: requestedService }));
+    }
+  }, [hash]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
+    
+    // Sync service selection to URL hash
+    if (name === "service") {
+      const newHash = value 
+        ? `/booking?service=${encodeURIComponent(value)}`
+        : "/booking";
+      window.location.hash = newHash;
+      setHash("#" + newHash); // Force React sync
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {

@@ -2,3 +2,7 @@ node_modules
 dist
 .vscode
 .DS_Store
+.playwright-mcp
+.codebase-memory
+tasks
+AGENTS.md
