@@ -63,7 +63,7 @@ export default function About() {
                 key={f.title}
                 className="flex items-start gap-3 p-3 rounded-xl hover:bg-rose-50 transition-colors"
               >
-                <div className="text-2xl">{f.icon}</div>
+                <div aria-hidden="true" className="text-2xl">{f.icon}</div>
                 <div>
                   <div className="font-semibold text-gray-800">{f.title}</div>
                   <div className="text-sm text-gray-500">{f.desc}</div>

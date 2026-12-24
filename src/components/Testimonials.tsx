@@ -53,6 +53,7 @@ export default function Testimonials() {
             >
               {/* Quote icon */}
               <svg
+                aria-hidden="true"
                 className="absolute top-6 right-6 w-12 h-12 text-rose-100"
                 fill="currentColor"
                 viewBox="0 0 24 24"
@@ -61,10 +62,11 @@ export default function Testimonials() {
               </svg>
 
               {/* Stars */}
-              <div className="flex gap-1 mb-4">
+              <div className="flex gap-1 mb-4" role="img" aria-label={`${t.rating} dari 5 bintang`}>
                 {Array.from({ length: t.rating }).map((_, idx) => (
                   <svg
                     key={idx}
+                    aria-hidden="true"
                     className="w-5 h-5 text-gold"
                     fill="currentColor"
                     viewBox="0 0 24 24"
@@ -79,7 +81,7 @@ export default function Testimonials() {
               </p>
 
               <div className="flex items-center gap-3 pt-4 border-t border-rose-50">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-rose-400 to-rose-600 text-white font-bold flex items-center justify-center">
+                <div aria-hidden="true" className="w-12 h-12 rounded-full bg-gradient-to-br from-rose-400 to-rose-600 text-white font-bold flex items-center justify-center">
                   {t.avatar}
                 </div>
                 <div>

@@ -145,7 +145,7 @@ export default function Footer() {
             © {new Date().getFullYear()} <span className="text-rose-400 font-semibold">{business.name}</span>. All rights reserved.
           </div>
           <div>
-            Designed with <span className="text-rose-500">♥</span> for cantik setiap hari
+            Designed with <span aria-hidden="true" className="text-rose-500">♥</span> for cantik setiap hari
           </div>
         </div>
       </div>

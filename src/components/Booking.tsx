@@ -178,7 +178,7 @@ Terima kasih 🙏`;
                 key={info.title}
                 className="flex items-start gap-4 bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-4"
               >
-                <div className="text-3xl">{info.icon}</div>
+                <div aria-hidden="true" className="text-3xl">{info.icon}</div>
                 <div>
                   <div className="text-xs uppercase tracking-wider text-rose-200">
                     {info.title}

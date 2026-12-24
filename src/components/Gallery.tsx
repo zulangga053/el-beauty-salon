@@ -29,8 +29,8 @@ export default function Gallery() {
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-6">
           {items.map((it, i) => (
             <div
-              key={i}
-              className={`group relative overflow-hidden rounded-2xl cursor-pointer ${
+              key={it.title}
+              className={`group relative overflow-hidden rounded-2xl ${
                 i === 0 ? "md:row-span-2 md:col-span-1" : ""
               }`}
             >
@@ -43,7 +43,7 @@ export default function Gallery() {
                   i === 0 ? "h-full min-h-[400px]" : "h-56 lg:h-64"
                 }`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-rose-900/80 via-rose-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-rose-900/80 via-rose-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
                 <div className="text-white transform translate-y-4 group-hover:translate-y-0 transition-transform">
                   <div className="text-xs uppercase tracking-widest text-rose-200">
                     {it.cat}

@@ -39,25 +39,27 @@ export default function PriceList() {
         <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
           <button
             onClick={() => setActiveCategory("all")}
+            aria-pressed={activeCategory === "all"}
             className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
               activeCategory === "all"
                 ? "bg-gradient-to-r from-rose-500 to-rose-700 text-white shadow-lg shadow-rose-500/30"
                 : "bg-white text-gray-600 border border-rose-100 hover:border-rose-300"
             }`}
           >
-            🌹 Semua Layanan
+            <span aria-hidden="true">🌹</span> Semua Layanan
           </button>
           {priceCategories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
+              aria-pressed={activeCategory === cat.id}
               className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
                 activeCategory === cat.id
                   ? "bg-gradient-to-r from-rose-500 to-rose-700 text-white shadow-lg shadow-rose-500/30"
                   : "bg-white text-gray-600 border border-rose-100 hover:border-rose-300"
               }`}
             >
-              {cat.icon} {cat.title}
+              <span aria-hidden="true">{cat.icon}</span> {cat.title}
             </button>
           ))}
         </div>
@@ -73,11 +75,11 @@ export default function PriceList() {
               <div
                 className={`bg-gradient-to-r ${cat.color} p-6 text-white relative overflow-hidden`}
               >
-                <div className="absolute -right-6 -bottom-6 text-9xl opacity-20">
+                <div aria-hidden="true" className="absolute -right-6 -bottom-6 text-9xl opacity-20">
                   {cat.icon}
                 </div>
                 <div className="relative flex items-center gap-3">
-                  <div className="text-4xl">{cat.icon}</div>
+                  <div aria-hidden="true" className="text-4xl">{cat.icon}</div>
                   <div>
                     <h3 className="font-display text-2xl font-bold">
                       {cat.title}
@@ -220,7 +222,7 @@ export default function PriceList() {
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-6">
             <div>
               <div className="flex items-center gap-2 text-amber-600 text-sm font-semibold uppercase tracking-wider mb-1">
-                <span>🍽️</span> Menu Makanan
+                <span aria-hidden="true">🍽️</span> Menu Makanan
               </div>
               <h3 className="font-display text-2xl lg:text-3xl font-bold text-gray-900">
                 Nikmati Camilan Saat <em className="text-rose-600">Treatment</em>
@@ -237,7 +239,7 @@ export default function PriceList() {
                 key={f.name}
                 className="bg-white rounded-2xl p-4 text-center border border-amber-100 hover:border-amber-300 transition-colors"
               >
-                <div className="text-3xl mb-2">
+                <div aria-hidden="true" className="text-3xl mb-2">
                   {f.name.includes("Mie")
                     ? "🍜"
                     : f.name.includes("Sosis")

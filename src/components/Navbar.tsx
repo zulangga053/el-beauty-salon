@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { business } from "../data/business";
 import Logo from "./Logo";
 
@@ -15,6 +15,9 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -25,9 +28,28 @@ export default function Navbar() {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Tab" || !open || !menuRef.current) return;
+      const focusable = menuRef.current.querySelectorAll<HTMLElement>("a[href], button");
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.body.style.overflow = open ? "hidden" : "";
     document.addEventListener("keydown", onKeyDown);
+    if (open) {
+      menuRef.current?.querySelector<HTMLElement>("a[href]")?.focus();
+    } else if (wasOpen.current) {
+      toggleRef.current?.focus();
+    }
+    wasOpen.current = open;
     return () => {
       document.body.style.overflow = "";
       document.removeEventListener("keydown", onKeyDown);
@@ -97,9 +119,11 @@ export default function Navbar() {
 
         {/* Mobile toggle */}
         <button
+          ref={toggleRef}
           onClick={() => setOpen(!open)}
-          aria-label="Menu"
+          aria-label={open ? "Tutup menu" : "Buka menu"}
           aria-expanded={open}
+          aria-controls="mobile-nav"
           className={`xl:hidden p-2 rounded-lg ${
             scrolled ? "text-gray-800" : "text-white"
           }`}
@@ -116,7 +140,11 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="xl:hidden bg-white shadow-xl border-t border-rose-100 mt-2 max-h-[80vh] overflow-y-auto">
+        <div
+          id="mobile-nav"
+          ref={menuRef}
+          className="xl:hidden bg-white shadow-xl border-t border-rose-100 mt-2 max-h-[80vh] overflow-y-auto"
+        >
           <div className="px-6 py-4 flex flex-col gap-1">
             {links.map((l) => (
               <a

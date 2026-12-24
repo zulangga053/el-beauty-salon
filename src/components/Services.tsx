@@ -73,7 +73,7 @@ export default function Services() {
                   decoding="async"
                   className="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
                 />
-                <div className="absolute top-4 right-4 w-14 h-14 bg-white/95 backdrop-blur rounded-full flex items-center justify-center text-3xl shadow-lg">
+                <div aria-hidden="true" className="absolute top-4 right-4 w-14 h-14 bg-white/95 backdrop-blur rounded-full flex items-center justify-center text-3xl shadow-lg">
                   {s.icon}
                 </div>
               </div>
@@ -138,9 +138,9 @@ export default function Services() {
             {extras.map((e) => (
               <div
                 key={e.title}
-                className="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-5 text-center hover:bg-white/20 transition-colors cursor-pointer"
+                className="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-5 text-center hover:bg-white/20 transition-colors"
               >
-                <div className="text-3xl mb-2">{e.icon}</div>
+                <div aria-hidden="true" className="text-3xl mb-2">{e.icon}</div>
                 <div className="text-sm font-medium">{e.title}</div>
               </div>
             ))}
